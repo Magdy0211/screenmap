@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ScreenMap Project – Dataset Downloads</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --primary: #1976d2;
+            --secondary: #ffffff;
+            --accent: #e3eefc;
+            --text: #222;
+            --tab-bg: #f4f4f4;
+            --border-radius: 8px;
+            --shadow: 0 2px 16px rgba(0,0,0,0.10);
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--accent);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        nav {
+            background: var(--primary);
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow);
+        }
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .nav-links a {
+            color: var(--secondary);
+            margin-left: 2rem;
+            text-decoration: none;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffd54f;
+        }
+        .hero {
+            background: var(--tab-bg);
+            padding: 3rem 1rem 2rem 1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: var(--border-radius);
+            max-width: 860px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: var(--shadow);
+        }
+        .hero h1 {
+            margin: 0 0 1rem 0;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        .hero p {
+            margin: 0 0 1.2rem 0;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        .github-link {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 0.6rem 1.3rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 1rem;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+            transition: background 0.2s;
+        }
+        .github-link:hover {
+            background: #1251a1;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin: 2rem auto 0 auto;
+            max-width: 860px;
+        }
+        .tab-link {
+            padding: 0.8rem 2.5rem;
+            border: none;
+            cursor: pointer;
+            background: var(--tab-bg);
+            color: var(--text);
+            font-size: 1.1rem;
+            outline: none;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            margin-right: 2px;
+            transition: background 0.2s;
+            font-weight: 500;
+        }
+        .tab-link.active {
+            background: var(--secondary);
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+        .tab-content {
+            display: none;
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--secondary);
+            padding: 2rem;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .dataset-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .dataset-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .dataset-link {
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .dataset-link:hover {
+            text-decoration: underline;
+        }
+        .empty-note {
+            color: #888;
+            font-style: italic;
+            margin: 2rem 0;
+        }
+        @media (max-width: 600px) {
+            .nav-container, .hero, .tabs, .tab-content {
+                max-width: 98vw;
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+            .tabs {
+                flex-direction: column;
+            }
+            .tab-link {
+                width: 100%;
+                margin-bottom: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a class="nav-logo" href="#">ScreenMap</a>
+            <div class="nav-links">
+                <a href="#" id="homeNav" class="active">Home</a>
+                <a href="#" id="datasetsNav">Dataset Downloads</a>
+                <a href="https://github.com/hfytr/screenmap" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero" id="homeSection">
+        <h1>ScreenMap</h1>
+        <p>
+            Welcome to ScreenMap – an open-source platform for sharing and exploring high-throughput screening datasets.<br>
+            Access public datasets from our lab, browse documentation, or contribute your own data and analysis!
+        </p>
+        <a class="github-link" href="https://github.com/hfytr/screenmap" target="_blank">
+            View Project on GitHub
+        </a>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-link active" id="tabHome">Home</button>
+        <button class="tab-link" id="tabDatasets">Dataset Downloads</button>
+    </div>
+    <div class="tab-content active" id="tabContentHome">
+        <h2>About ScreenMap</h2>
+        <p>
+            <b>ScreenMap</b> is designed to support researchers and students in sharing data related to genetic, chemical, or phenotypic screens.<br>
+            You can use this portal to find datasets, learn more about our tools, or get involved with our projects.
+        </p>
+        <p>
+            Check the <a href="https://github.com/hfytr/screenmap" class="dataset-link" target="_blank">GitHub repository</a> for code, documentation, and contribution guides.
+        </p>
+    </div>
+    <div class="tab-content" id="tabContentDatasets">
+        <h2>Dataset Downloads</h2>
+        <ul class="dataset-list">
+            <!-- Example: Add dataset download links below as they are published -->
+            <!--
+            <li>
+                <a class="dataset-link" href="LINK_TO_DATASET_1.zip" download>2025-HighContentScreen-data.zip</a>
+                – Description of the dataset.
+            </li>
+            <li>
+                <a class="dataset-link" href="LINK_TO_DATASET_2.csv" download>2025-RNAi-Screen.csv</a>
+                – Description of the dataset.
+            </li>
+            -->
+            <li class="empty-note">
+                No datasets published yet. Check back soon!
+            </li>
+        </ul>
+        <p>
+            Want to share a dataset? See upload instructions on our
+            <a href="https://github.com/hfytr/screenmap" class="dataset-link" target="_blank">GitHub page</a>.
+        </p>
+    </div>
+    <script>
+        // TAB SWITCHING
+        const tabHomeBtn = document.getElementById('tabHome');
+        const tabDatasetsBtn = document.getElementById('tabDatasets');
+        const tabContentHome = document.getElementById('tabContentHome');
+        const tabContentDatasets = document.getElementById('tabContentDatasets');
+        const homeNav = document.getElementById('homeNav');
+        const datasetsNav = document.getElementById('datasetsNav');
+
+        function showTab(tab) {
+            if (tab === 'home') {
+                tabHomeBtn.classList.add('active');
+                tabDatasetsBtn.classList.remove('active');
+                tabContentHome.classList.add('active');
+                tabContentDatasets.classList.remove('active');
+                homeNav.classList.add('active');
+                datasetsNav.classList.remove('active');
+            } else {
+                tabHomeBtn.classList.remove('active');
+                tabDatasetsBtn.classList.add('active');
+                tabContentHome.classList.remove('active');
+                tabContentDatasets.classList.add('active');
+                homeNav.classList.remove('active');
+                datasetsNav.classList.add('active');
+            }
+        }
+        tabHomeBtn.onclick = () => showTab('home');
+        tabDatasetsBtn.onclick = () => showTab('datasets');
+        homeNav.onclick = (e) => {e.preventDefault(); showTab('home');};
+        datasetsNav.onclick = (e) => {e.preventDefault(); showTab('datasets');};
+    </script>
+</body>
+</html>
